@@ -22,7 +22,7 @@
 </style><link rel="stylesheet" href="style.css"></head>
 <body><main><div class="header">
 <h1>GestureFuse<br>Exploiting Graph–Transformer Complementarity for Traffic-Control Gesture Recognition</h1>
-<p class="authors"><span>Cheng Li<sup>1,*,†</sup></span>, <span><a href="https://renjun.one/">Renjun Gao</a><sup>2,*,†</sup></span>, <span>Chenhao Guan<sup>2,*</sup></span>, <span>Boyi Fu<sup>3</sup></span>, <span>Xiaolei Ren<sup>2</sup></span></p>
+<p class="authors"><span>Cheng Li<sup>1,*,†</sup></span>, <span>Renjun Gao<sup>2,*,†</sup></span>, <span>Chenhao Guan<sup>2,*</sup></span>, <span>Boyi Fu<sup>3</sup></span>, <span>Xiaolei Ren<sup>2</sup></span></p>
 <p class="affiliations"><sup>1</sup>The Hong Kong University of Science and Technology<br><sup>2</sup>Macau University of Science and Technology<br><sup>3</sup>The Hong Kong University of Science and Technology (Guangzhou)</p>
 <p class="notes"><sup>*</sup>Equal contribution · <sup>†</sup>Corresponding authors<br><a href="mailto:clieo@connect.ust.hk">clieo@connect.ust.hk</a> · <a href="mailto:renjgao@gmail.com">renjgao@gmail.com</a></p>
 <div class="resources" aria-label="Project resources">
@@ -34,12 +34,10 @@
 </div>
 <section class="content-section" id="video">
 
-<video class="video-player" controls playsinline preload="metadata" poster="assets/video-poster.jpg" width="1280" height="720" aria-label="GestureFuse video presentation and traffic-control gesture recognition demonstrations">
+<video class="video-player" controls controlslist="nodownload" playsinline preload="metadata" poster="assets/video-poster.jpg" width="1280" height="720" oncontextmenu="return false" aria-label="GestureFuse video presentation and traffic-control gesture recognition demonstrations">
 <source src="assets/gesturefuse-demo.mp4" type="video/mp4">
-<p><a href="assets/gesturefuse-demo.mp4">Download the GestureFuse video</a>.</p>
 </video>
 <div class="prose video-caption"><p>Overview of the framework, validation-selected posterior fusion, and traffic-control gesture recognition examples.</p></div>
-<p class="video-links"><a href="assets/gesturefuse-demo.mp4" download="ICRA27_1712_VI_i.mp4">Download video · 2 min 41 s · 18.9 MB</a></p>
 </section>
 <figure class="teaser-figure"><a href="teaser.png" target="_blank" rel="noopener" aria-label="View the full-size GestureFuse overview"><img class="teaser" src="teaser.png" width="3795" height="1784" fetchpriority="high" alt="GestureFuse combines body-topology and long-range-motion evidence for traffic-control gesture recognition."></a><figcaption><strong>GestureFuse combines complementary views of the same motion.</strong> A graph encoder models joint coordination, while a transformer models long-range skeletal–temporal dependencies. Fusing their class probabilities improves recognition across nine traffic-command classes.</figcaption></figure>
 <section class="abstract" id="abstract"><h2>Abstract</h2><p>Reliable recognition of human traffic-control gestures is essential for autonomous vehicles operating when fixed traffic infrastructure is unavailable or temporarily overridden. Brief commands, frequent transitions, and similar arm configurations require joint modeling of articulated pose and temporal context. Graph networks and skeletal transformers offer complementary inductive biases for modeling these cues, emphasizing joint coordination and long-range motion dependencies, respectively. We present GestureFuse, a graph-transformer framework that combines the class posteriors of two independently trained encoders operating on the same pose sequence. A single fusion coefficient is selected on source-disjoint validation videos and shared across all samples and classes. Pairwise margin analysis characterizes how this mixture resolves branch disagreements and relates prediction changes to the evidence supplied by each encoder. Across three seeds on the nine-class CTPGesture v2 protocol, GestureFuse achieves 88.82% accuracy and 82.10% Macro-F1, improving on the strongest individual branch for each metric by 2.15 and approximately 3.8 percentage points, respectively. Recording-level analyses and targeted ablations further demonstrate the contribution of complementary graph- and transformer-based skeletal evidence. Together, these results establish posterior-level graph-transformer fusion as an effective approach to class-balanced traffic-command recognition in human-directed traffic-control scenarios.</p></section>
@@ -103,5 +101,5 @@
 }</code></pre>
 <div class="citation-links"><a href="citation.bib" download>Download BibTeX</a><a href="https://doi.org/10.48550/arXiv.2611.41058" target="_blank" rel="noopener">DOI: 10.48550/arXiv.2611.41058</a></div>
 </section>
-<footer>GestureFuse · <a href="https://arxiv.org/abs/2611.41058">arXiv preprint, 2026</a> · <a href="https://renjun.one/">Renjun Gao</a></footer>
+<footer>GestureFuse · <a href="https://arxiv.org/abs/2611.41058">arXiv preprint, 2026</a></footer>
 </main></body></html>
