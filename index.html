@@ -5,16 +5,102 @@
 <title>GestureFuse</title>
 <meta name="description" content="GestureFuse combines graph and transformer encoders for traffic-control gesture recognition.">
 <link rel="canonical" href="https://gesturefuse.renjun.one/">
+<meta property="og:title" content="GestureFuse: Exploiting Graph–Transformer Complementarity for Traffic-Control Gesture Recognition">
+<meta property="og:description" content="Complementary graph and transformer encoders for traffic-control gesture recognition. Paper, method, results, and demonstrations.">
+<meta property="og:image" content="https://gesturefuse.renjun.one/teaser.png">
+<meta property="og:url" content="https://gesturefuse.renjun.one/">
+<meta name="citation_title" content="GestureFuse: Exploiting Graph-Transformer Complementarity for Traffic-Control Gesture Recognition">
+<meta name="citation_author" content="Cheng Li">
+<meta name="citation_author" content="Renjun Gao">
+<meta name="citation_author" content="Chenhao Guan">
+<meta name="citation_author" content="Boyi Fu">
+<meta name="citation_author" content="Xiaolei Ren">
+<meta name="citation_date" content="2026/11/30">
+<meta name="citation_arxiv_id" content="2611.41058">
 <style>
 :root{font-family:Arial,Helvetica,sans-serif;color:#222;background:#fff;font-synthesis:none}*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:65px 28px 74px}h1{font-size:clamp(27px,3.5vw,43px);line-height:1.16;letter-spacing:-1px;font-weight:700;margin:0 auto 26px;max-width:1020px}.header{text-align:center}.authors{font-size:20px;line-height:1.8;margin:0 0 14px}.authors span{white-space:nowrap}sup{font-size:.65em;vertical-align:super}.affiliations{font-size:15px;line-height:1.8;color:#444;margin:0}.notes{font-size:14px;line-height:1.7;color:#555;margin:12px 0 20px}a{color:#0866b0;text-decoration:none}a:hover{text-decoration:underline}.paper{display:inline-block;padding:10px 20px;border-radius:24px;background:#efefef;color:#666;font-size:15px}.teaser{display:block;width:100%;height:auto;margin:34px auto 45px}.abstract{max-width:900px;margin:auto}.abstract h2{font-size:26px;text-align:center;margin:0 0 20px}.abstract p{font-size:17px;line-height:1.75;margin:0}footer{border-top:1px solid #e5e5e5;margin-top:44px;padding-top:22px;text-align:center;font-size:14px;color:#555}@media(max-width:600px){main{padding:35px 18px 40px}h1{letter-spacing:-.5px}.authors{font-size:17px}.affiliations{font-size:14px}.teaser{margin:26px auto 30px}.abstract p{font-size:16px}}
-</style></head>
+</style><link rel="stylesheet" href="style.css"></head>
 <body><main><div class="header">
 <h1>GestureFuse<br>Exploiting Graph–Transformer Complementarity for Traffic-Control Gesture Recognition</h1>
 <p class="authors"><span>Cheng Li<sup>1,*,†</sup></span>, <span><a href="https://renjun.one/">Renjun Gao</a><sup>2,*,†</sup></span>, <span>Chenhao Guan<sup>2,*</sup></span>, <span>Boyi Fu<sup>3</sup></span>, <span>Xiaolei Ren<sup>2</sup></span></p>
 <p class="affiliations"><sup>1</sup>The Hong Kong University of Science and Technology<br><sup>2</sup>Macau University of Science and Technology<br><sup>3</sup>The Hong Kong University of Science and Technology (Guangzhou)</p>
 <p class="notes"><sup>*</sup>Equal contribution · <sup>†</sup>Corresponding authors<br><a href="mailto:clieo@connect.ust.hk">clieo@connect.ust.hk</a> · <a href="mailto:renjgao@gmail.com">renjgao@gmail.com</a></p>
-<span class="paper">Paper · Coming soon</span></div>
-<img class="teaser" src="teaser.png" alt="GestureFuse combines body-topology and long-range-motion evidence for traffic-control gesture recognition.">
-<section class="abstract"><h2>Abstract</h2><p>Reliable recognition of human traffic-control gestures is essential for autonomous vehicles operating when fixed traffic infrastructure is unavailable or temporarily overridden. Brief commands, frequent transitions, and similar arm configurations require joint modeling of articulated pose and temporal context. Graph networks and skeletal transformers offer complementary inductive biases for modeling these cues, emphasizing joint coordination and long-range motion dependencies, respectively. We present GestureFuse, a graph-transformer framework that combines the class posteriors of two independently trained encoders operating on the same pose sequence. A single fusion coefficient is selected on source-disjoint validation videos and shared across all samples and classes. Pairwise margin analysis characterizes how this mixture resolves branch disagreements and relates prediction changes to the evidence supplied by each encoder. Across three seeds on the nine-class CTPGesture v2 protocol, GestureFuse achieves 88.82% accuracy and 82.10% Macro-F1, improving on the strongest individual branch for each metric by 2.15 and approximately 3.8 percentage points, respectively. Recording-level analyses and targeted ablations further demonstrate the contribution of complementary graph- and transformer-based skeletal evidence. Together, these results establish posterior-level graph-transformer fusion as an effective approach to class-balanced traffic-command recognition in human-directed traffic-control scenarios.</p></section>
-<footer><a href="https://renjun.one/">Renjun Gao</a></footer>
+<div class="resources" aria-label="Project resources">
+<a href="https://arxiv.org/abs/2611.41058" target="_blank" rel="noopener">arXiv</a>
+<a href="#video">Video</a>
+<a href="#citation">BibTeX</a>
+</div>
+<nav class="section-nav" aria-label="Page sections"><a href="#abstract">Abstract</a><a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a><a href="#examples">Examples</a><a href="#analysis">Analysis</a></nav>
+</div>
+<figure class="teaser-figure"><a href="teaser.png" target="_blank" rel="noopener" aria-label="View the full-size GestureFuse overview"><img class="teaser" src="teaser.png" width="3795" height="1784" fetchpriority="high" alt="GestureFuse combines body-topology and long-range-motion evidence for traffic-control gesture recognition."></a><figcaption><strong>GestureFuse combines complementary views of the same motion.</strong> A graph encoder models joint coordination, while a transformer models long-range skeletal–temporal dependencies. Fusing their class probabilities improves recognition across nine traffic-command classes.</figcaption></figure>
+<section class="abstract" id="abstract"><h2>Abstract</h2><p>Reliable recognition of human traffic-control gestures is essential for autonomous vehicles operating when fixed traffic infrastructure is unavailable or temporarily overridden. Brief commands, frequent transitions, and similar arm configurations require joint modeling of articulated pose and temporal context. Graph networks and skeletal transformers offer complementary inductive biases for modeling these cues, emphasizing joint coordination and long-range motion dependencies, respectively. We present GestureFuse, a graph-transformer framework that combines the class posteriors of two independently trained encoders operating on the same pose sequence. A single fusion coefficient is selected on source-disjoint validation videos and shared across all samples and classes. Pairwise margin analysis characterizes how this mixture resolves branch disagreements and relates prediction changes to the evidence supplied by each encoder. Across three seeds on the nine-class CTPGesture v2 protocol, GestureFuse achieves 88.82% accuracy and 82.10% Macro-F1, improving on the strongest individual branch for each metric by 2.15 and approximately 3.8 percentage points, respectively. Recording-level analyses and targeted ablations further demonstrate the contribution of complementary graph- and transformer-based skeletal evidence. Together, these results establish posterior-level graph-transformer fusion as an effective approach to class-balanced traffic-command recognition in human-directed traffic-control scenarios.</p></section>
+<section class="content-section" id="video">
+<h2>Video</h2>
+<video class="video-player" controls playsinline preload="metadata" poster="assets/video-poster.jpg" width="1280" height="720" aria-label="GestureFuse video presentation and traffic-control gesture recognition demonstrations">
+<source src="assets/gesturefuse-demo.mp4" type="video/mp4">
+<p><a href="assets/gesturefuse-demo.mp4">Download the GestureFuse video</a>.</p>
+</video>
+<div class="prose video-caption"><p>Overview of the framework, validation-selected posterior fusion, and traffic-control gesture recognition examples.</p></div>
+<p class="video-links"><a href="assets/gesturefuse-demo.mp4" download="ICRA27_1712_VI_i.mp4">Download video · 2 min 41 s · 18.9 MB</a></p>
+</section>
+
+<section class="content-section" id="method">
+<h2>Method</h2>
+<div class="prose"><p>Traffic-control commands can share similar arm configurations and differ in how the motion unfolds. GestureFuse brings together two independently trained encoders that process the same <strong>64-frame, 49-joint 3D pose sequence</strong> and classify its center frame into nine classes: Inactive, Stop, Forward, Left turn, Left-turn waiting, Right turn, Lane change, Slow down, and Pull over.</p></div>
+<figure><a href="assets/overview.png" target="_blank" rel="noopener" aria-label="View the full-size method diagram"><img src="assets/overview.png" width="4633" height="1384" loading="lazy" alt="Shared pose input enters CTR-GCN and SkateFormer. Their aligned class probabilities are combined with a validation-selected fusion coefficient."></a><figcaption>Both branches use identical pose observations. One scalar fusion coefficient is selected per seed on source-disjoint validation recordings using Macro-F1, balanced accuracy, and expected calibration error (ECE), then fixed for every test sample and class.</figcaption></figure>
+<div class="prose"><ol class="method-steps">
+<li><strong>Graph-based joint coordination.</strong> CTR-GCN refines channel-specific relations between joints to capture articulated motion.</li>
+<li><strong>Long-range motion context.</strong> SkateFormer uses attention across joints and frames to connect different phases of the gesture.</li>
+<li><strong>Posterior fusion.</strong> The two encoders retain their independently trained weights. Their aligned class probabilities are combined using a single validation-selected coefficient.</li>
+</ol><div class="formula" aria-label="Fused probabilities equal alpha times graph probabilities plus one minus alpha times transformer probabilities"><i>p</i><sub>fused</sub> = α <i>p</i><sub>graph</sub> + (1 − α) <i>p</i><sub>transformer</sub></div></div>
+</section>
+
+<section class="content-section" id="results">
+<h2>Recognition Results</h2>
+<div class="prose"><p>On the nine-class CTPGesture v2 protocol, GestureFuse reaches <strong>88.82% accuracy</strong> and <strong>82.10% Macro-F1</strong>. It improves accuracy by 2.15 percentage points over SkateFormer and Macro-F1 by 3.76 points over CTR-GCN, the strongest individual branch for each metric.</p></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Recognition results; scroll horizontally on small screens"><table>
+<caption>Nine-class test results: mean ± sample standard deviation over three seeds. All values are percentages.</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">Accuracy ↑</th><th scope="col">Balanced accuracy ↑</th><th scope="col">Macro-F1 ↑</th></tr></thead>
+<tbody><tr><th scope="row">VIBE-GRU (framewise reference)</th><td>74.14 ± 0.75</td><td>72.20 ± 1.78</td><td>62.21 ± 2.34</td></tr>
+<tr><th scope="row">CTR-GCN</th><td>86.63 ± 0.76</td><td>77.63 ± 1.51</td><td>78.34 ± 1.18</td></tr>
+<tr><th scope="row">SkateFormer</th><td>86.67 ± 1.17</td><td>79.06 ± 1.18</td><td>77.79 ± 1.78</td></tr>
+<tr class="ours"><th scope="row">GestureFuse (ours)</th><td>88.82 ± 1.00</td><td>82.16 ± 1.98</td><td>82.10 ± 2.00</td></tr></tbody>
+</table></div>
+<div class="prose"><p class="small-note">The split uses 8 training, 2 validation, and 5 test recordings, with 2,169, 476, and 1,965 windows, respectively. Overlapping windows from the same recording remain in one partition. CTR-GCN, SkateFormer, and GestureFuse share the same pose tensors and test windows.</p></div>
+<figure><a href="assets/main_results.png" target="_blank" rel="noopener" aria-label="View the full-size recognition results"><img src="assets/main_results.png" width="1020" height="303" loading="lazy" alt="Three-seed recognition results and recording-level Macro-F1 gains of GestureFuse over the individual encoders."></a><figcaption>(a) Three-seed test scores on a 0–1 scale. (b) Paired Macro-F1 gains across all five test recordings, showing positive seed-averaged gains over both branches on every recording. Error bars show one standard deviation across seeds.</figcaption></figure>
+</section>
+
+<section class="content-section" id="examples">
+<h2>Complementary Predictions</h2>
+<div class="prose"><p>The branches provide different evidence for the same observation. In the Forward example, the graph branch is correct while the transformer favors Left turn. In the Pull over example, the transformer is correct while the graph favors Right turn. Fusion recovers the correct command in both cases and preserves the shared correct prediction for Left turn.</p></div>
+<figure><a href="assets/qualitative_rgb_pose.png" target="_blank" rel="noopener" aria-label="View the full-size qualitative examples"><img src="assets/qualitative_rgb_pose.png" width="1020" height="386" loading="lazy" alt="Three CTPGesture v2 examples, each with an RGB scene, officer crops and pose overlays at three moments, and a normalized motion trace from the same 64-frame window."></a><figcaption>Rows (a)–(c) show the scene context, officer crops with extracted poses at three points in the 64-frame window (T = 64), and the normalized motion trace. Predictions below are from seed 1; parentheses show top-1 confidence.</figcaption></figure>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Example predictions; scroll horizontally on small screens"><table><thead><tr><th scope="col">Ground truth</th><th scope="col">CTR-GCN</th><th scope="col">SkateFormer</th><th scope="col">GestureFuse</th></tr></thead><tbody>
+<tr><th scope="row">(a) Forward</th><td>Forward (1.00)</td><td>Left turn (0.55)</td><td><strong>Forward (0.72)</strong></td></tr>
+<tr><th scope="row">(b) Pull over</th><td>Right turn (0.51)</td><td>Pull over (0.98)</td><td><strong>Pull over (0.71)</strong></td></tr>
+<tr><th scope="row">(c) Left turn</th><td>Left turn (1.00)</td><td>Left turn (0.99)</td><td><strong>Left turn (0.99)</strong></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="content-section" id="analysis">
+<h2>Viewpoint and Error Analysis</h2>
+<div class="prose"><p>For GestureFuse, front and back views have higher mean Macro-F1 than lateral views. Remaining errors concentrate around inactive transitions and visually related commands, including Lane change, Slow down, and Left turn.</p></div>
+<figure class="diagnostic-figure"><a href="assets/error_analysis.png" target="_blank" rel="noopener" aria-label="View the full-size error analysis"><img src="assets/error_analysis.png" width="1020" height="540" loading="lazy" alt="Macro-F1 by officer orientation and a row-normalized confusion matrix for the nine gesture classes."></a><figcaption>(a) Macro-F1 by officer orientation across three seeds. (b) Three-seed mean, row-normalized confusion matrix; diagonal entries and off-diagonal values ≥ 0.08 are annotated. These diagnostics identify viewpoint variation and command transitions as opportunities for further improvement.</figcaption></figure>
+</section>
+
+<section class="content-section citation" id="citation">
+<h2>BibTeX</h2>
+<pre><code>@misc{li2026gesturefuse,
+  title={GestureFuse: Exploiting Graph-Transformer Complementarity
+         for Traffic-Control Gesture Recognition},
+  author={Cheng Li and Renjun Gao and Chenhao Guan and
+          Boyi Fu and Xiaolei Ren},
+  year={2026},
+  eprint={2611.41058},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2611.41058}
+}</code></pre>
+<div class="citation-links"><a href="citation.bib" download>Download BibTeX</a><a href="https://doi.org/10.48550/arXiv.2611.41058" target="_blank" rel="noopener">DOI: 10.48550/arXiv.2611.41058</a></div>
+</section>
+<footer>GestureFuse · <a href="https://arxiv.org/abs/2611.41058">arXiv preprint, 2026</a> · <a href="https://renjun.one/">Renjun Gao</a></footer>
 </main></body></html>
